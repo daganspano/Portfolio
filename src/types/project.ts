@@ -1,21 +1,33 @@
-export interface Project {
+export interface ProjectDetailed {
   _id: string
   name: string
-  description: string
+  description?: string
   category: string
   tags: string[]
-  featured: boolean
+  featured?: boolean
   status: string
   start_date: Date
-  end_date: Date
+  end_date?: Date
   url: string | null
   repo_url: string | null
-  company: Company | null
-  images: Image[]
+  company?: Company
+  images?: Image[]
   thumbnail_url: string
   thumbnail_alt_text: string
   createdAt: Date
   updatedAt: Date
+}
+
+export interface Project {
+  _id: string
+  name: string
+  description?: string
+  category: string
+  tags: string[]
+  featured?: boolean
+  company?: Company
+  thumbnail_url: string
+  thumbnail_alt_text: string
 }
 
 interface Company {

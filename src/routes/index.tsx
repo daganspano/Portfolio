@@ -5,14 +5,15 @@ import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
 import Card from '@mui/material/Card'
 import Button from '@mui/material/Button'
+import { getProjects } from '@/functions'
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/')({
+  loader: () => getProjects(),
+  component: App,
+})
 
 function App() {
-  const projects: { name: string; link: string }[] = [
-    { name: 'Hit Tracker - Personal', link: '/' },
-    { name: 'Wilson & Company Projects', link: '/wilsonProjects' },
-  ]
+  const projects = Route.useLoaderData()
 
   return (
     <Container>
@@ -32,8 +33,8 @@ function App() {
 
       <Grid container spacing={2}>
         {projects.map((project) => (
-          <Grid size={{ xs: 12, md: 4 }}>
-            <a href={project.link} style={{ textDecoration: 'none' }}>
+          <Grid key={project._id} size={{ xs: 12, md: 4 }}>
+            <a href={`/${project._id}`} style={{ textDecoration: 'none' }}>
               <Card>{project.name}</Card>
             </a>
           </Grid>
