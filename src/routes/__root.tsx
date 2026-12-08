@@ -1,11 +1,19 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  HeadContent,
+  Link,
+  Scripts,
+  createRootRoute,
+} from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import theme from '@/theme'
 
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import CssBaseline from '@mui/material/CssBaseline'
+import Typography from '@mui/material/Typography'
 import InitColorSchemeScript from '@mui/material/InitColorSchemeScript'
 import { ThemeProvider, THEME_ID } from '@mui/material/styles'
 
@@ -45,7 +53,33 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 })
+
+function NotFound() {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 2,
+        py: 10,
+        textAlign: 'center',
+      }}
+    >
+      <Typography variant="h2" component="h1">
+        404
+      </Typography>
+      <Typography variant="body1">
+        The page you're looking for doesn't exist.
+      </Typography>
+      <Button variant="contained" component={Link} to="/">
+        Go Home
+      </Button>
+    </Box>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (

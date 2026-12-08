@@ -107,11 +107,34 @@ const theme = createTheme({
       },
     },
     MuiContainer: {
-      defaultProps: { sx: { my: 4, maxWidth: 1000, mx: 'auto' } },
+      defaultProps: { sx: { py: 2, maxWidth: 1000, mx: 'auto' } },
     },
     MuiPaper: {
       defaultProps: {
         sx: { p: 2 },
+      },
+    },
+    MuiCard: {
+      defaultProps: {
+        sx: {},
+      },
+
+      styleOverrides: {
+        root: ({ theme }) => ({
+          boxShadow: '4px 4px 8px rgba(0, 0, 0, 0.4)',
+          borderRadius: 16,
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            transform: 'scale(1.02)',
+            boxShadow: '8px 8px 16px rgba(0, 0, 0, 0.4)',
+          },
+          ...theme.applyStyles('dark', {
+            boxShadow: '4px 4px 12px rgba(0, 0, 0, 1)',
+            '&:hover': {
+              boxShadow: '8px 8px 16px rgba(0, 0, 0, 1)',
+            },
+          }),
+        }),
       },
     },
   },

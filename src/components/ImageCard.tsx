@@ -14,7 +14,7 @@ export default function ImageCard({
   return (
     <Card
       sx={{
-        backgroundImage: `url(${image})`,
+        backgroundImage: image ? `url(${image})` : 'none',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         height: 300,

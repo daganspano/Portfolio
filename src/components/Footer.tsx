@@ -5,6 +5,7 @@ import MailIcon from '@mui/icons-material/Mail'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import Fab from '@mui/material/Fab'
+import Container from '@mui/material/Container'
 
 // "Dagan Spano" is ~4.97em wide in Anton, so dividing by 4.8 clips part of the last letter (cqw = footer width)
 const nameFontSize =
@@ -13,14 +14,6 @@ const nameFontSize =
 export default function Footer() {
   const year = new Date().getFullYear()
 
-  const websiteStackItems = [
-    { color: '#0081A3', label: 'React' },
-    { color: '#1976d2 ', label: 'Material UI' },
-    { color: '#1a1a1a', label: 'TanStack' },
-    { color: '#00ED64', label: 'MongoDB' },
-    { color: '#F6821F', label: 'Cloudflare' },
-  ]
-
   const links = [
     { href: 'https://github.com/daganspano', icon: GitHubIcon },
     { href: 'https://www.linkedin.com/in/daganspano', icon: LinkedInIcon },
@@ -28,128 +21,49 @@ export default function Footer() {
   ]
 
   return (
-    <footer style={{ containerType: 'inline-size' }}>
-      <Box
-        sx={{
-          bgcolor: 'background.paper',
-          height: `clamp(375px, calc(${nameFontSize} * 1.85), 450px)`,
-          overflow: 'hidden',
-        }}
-      >
+    <>
+      <footer style={{ containerType: 'inline-size' }}>
         <Box
           sx={{
-            maxWidth: 1600,
-            height: '100%',
-            px: 4,
-            mx: 'auto',
-            position: 'relative',
+            bgcolor: 'background.paper',
           }}
         >
-          <Stack
-            sx={{
-              gap: 4,
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              pt: 4,
-            }}
-          >
-            {/* Website stack */}
-            <Stack sx={{ flexDirection: 'row', gap: 2 }}>
-              <Typography
-                variant="h5"
-                sx={{ width: 110, flexShrink: 0, pt: 0.5 }}
-              >
-                Built with:
-              </Typography>
+          <Container>
+            <Stack sx={{ gap: 2 }}>
               <Stack
                 sx={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
                   gap: 2,
+                  flexDirection: 'row',
                 }}
               >
-                {websiteStackItems.map((item, index) => (
-                  <Stack
+                {links.map(({ href, icon: Icon }, index) => (
+                  <Fab
                     key={index}
-                    direction="row"
+                    size="large"
+                    href={href}
                     sx={{
-                      height: 40,
-                      minWidth: 80,
-                      bgcolor: 'white',
-                      color: 'black',
-                      gap: 1,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      p: 1,
-                      borderRadius: 5,
+                      color: 'primary.main',
+                      bgcolor: 'background.paper',
+                      border: '1px solid',
+                      borderColor: 'primary.main',
+                      transition: 'all 0.3s ease',
+                      '&:hover': {
+                        bgcolor: 'primary.main',
+                        color: 'background.paper',
+                      },
                     }}
                   >
-                    <Box
-                      sx={{
-                        width: 12,
-                        height: 12,
-                        bgcolor: item.color,
-                        borderRadius: '50%',
-                      }}
-                    />
-                    <Box>{item.label}</Box>
-                  </Stack>
+                    <Icon fontSize="large" />
+                  </Fab>
                 ))}
               </Stack>
+              <Typography variant="body2">
+                &copy; {year} Dagan Spano. All rights reserved.
+              </Typography>
             </Stack>
-            {/* Links */}
-            <Stack sx={{ flexDirection: 'row', flexWrap: 'wrap', gap: 2 }}>
-              {links.map(({ href, icon: Icon }, index) => (
-                <Fab
-                  key={index}
-                  size="large"
-                  href={href}
-                  sx={{
-                    color: 'primary.main',
-                    bgcolor: 'background.paper',
-                    border: '1px solid',
-                    borderColor: 'primary.main',
-                    transition: 'all 0.3s ease',
-                    '&:hover': {
-                      bgcolor: 'primary.main',
-                      color: 'background.paper',
-                    },
-                  }}
-                >
-                  <Icon fontSize="large" />
-                </Fab>
-              ))}
-            </Stack>
-          </Stack>
-          {/* Copyright and large background name */}
-          <Stack
-            sx={{
-              position: 'absolute',
-              bottom: `calc(${nameFontSize} * -0.26)`,
-              left: { xs: 32, sm: 32, md: 32, lg: 32, xl: 32 },
-            }}
-          >
-            <Typography variant="body2">
-              &copy; {year} Dagan Spano. All rights reserved.
-            </Typography>
-            <Typography
-              variant="h1"
-              sx={{
-                width: 'auto',
-                whiteSpace: 'nowrap',
-                color: 'primary.main',
-                fontFamily: 'Anton',
-                fontSize: nameFontSize,
-              }}
-            >
-              Dagan Spano
-            </Typography>
-          </Stack>
+          </Container>
         </Box>
-      </Box>
-    </footer>
+      </footer>
+    </>
   )
 }
