@@ -1,5 +1,12 @@
 import { createTheme, type PaletteOptions } from '@mui/material/styles'
-import { amber, gray, green, purple, red, yellow } from './constants/color'
+import {
+  green,
+  primaryColor,
+  purple,
+  red,
+  secondaryColor,
+  yellow,
+} from './constants/color'
 
 const lightPalette: PaletteOptions = {
   error: {
@@ -15,15 +22,15 @@ const lightPalette: PaletteOptions = {
     contrastText: '#FFF',
   },
   primary: {
-    main: green[500],
-    light: green[400],
-    dark: green[600],
+    main: primaryColor[500],
+    light: primaryColor[400],
+    dark: primaryColor[600],
     contrastText: '#FFF',
   },
   secondary: {
-    main: amber[500],
-    light: amber[400],
-    dark: amber[600],
+    main: secondaryColor[500],
+    light: secondaryColor[400],
+    dark: secondaryColor[600],
     contrastText: '#FFF',
   },
   success: {
@@ -39,8 +46,8 @@ const lightPalette: PaletteOptions = {
     contrastText: '#FFF',
   },
   background: {
-    default: gray[50],
-    paper: gray[100],
+    default: secondaryColor[100],
+    paper: secondaryColor[200],
   },
 }
 
@@ -58,15 +65,15 @@ const darkPalette: PaletteOptions = {
     contrastText: '#FFF',
   },
   primary: {
-    main: green[500],
-    light: green[400],
-    dark: green[600],
+    main: primaryColor[500],
+    light: primaryColor[400],
+    dark: primaryColor[600],
     contrastText: '#000',
   },
   secondary: {
-    main: amber[500],
-    light: amber[400],
-    dark: amber[600],
+    main: secondaryColor[500],
+    light: secondaryColor[400],
+    dark: secondaryColor[600],
     contrastText: '#FFF',
   },
   success: {
@@ -82,8 +89,8 @@ const darkPalette: PaletteOptions = {
     contrastText: '#000',
   },
   background: {
-    default: gray[900],
-    paper: gray[800],
+    default: secondaryColor[950],
+    paper: secondaryColor[900],
   },
 }
 

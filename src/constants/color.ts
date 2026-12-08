@@ -19,6 +19,34 @@ export interface ColorPalette {
   950: string
 }
 
+export const primaryColor: ColorPalette = {
+  50: '#FAF5E8',
+  100: '#F4EAD3',
+  200: '#E9D5AE',
+  300: '#DABB84',
+  400: '#C9A45C',
+  500: '#AB8434',
+  600: '#8F6A1F',
+  700: '#735319',
+  800: '#5C4219',
+  900: '#4A3619',
+  950: '#291D0C',
+}
+
+export const secondaryColor: ColorPalette = {
+  50: '#F3F5F9',
+  100: '#E5E9F1',
+  200: '#CBD2E1',
+  300: '#A5B0C8',
+  400: '#7C87A3',
+  500: '#5E6780',
+  600: '#4A5269',
+  700: '#3A4155',
+  800: '#272D42',
+  900: '#151B2E',
+  950: '#0B1020',
+}
+
 /** WCI blue */
 export const blue: ColorPalette = {
   50: '#d0dbe7',

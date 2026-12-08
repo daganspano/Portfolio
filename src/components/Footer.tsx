@@ -40,7 +40,7 @@ export default function Footer() {
           sx={{
             maxWidth: 1600,
             height: '100%',
-            px: { xs: 4, sm: 4, md: 4, lg: 4, xl: 4 },
+            px: 4,
             mx: 'auto',
             position: 'relative',
           }}
@@ -101,35 +101,27 @@ export default function Footer() {
               </Stack>
             </Stack>
             {/* Links */}
-            <Stack sx={{ flexDirection: 'row', gap: 2 }}>
-              <Typography
-                variant="h5"
-                sx={{ width: 110, flexShrink: 0, pt: 1.75 }}
-              >
-                Links:
-              </Typography>
-              <Stack sx={{ flexDirection: 'row', flexWrap: 'wrap', gap: 2 }}>
-                {links.map(({ href, icon: Icon }, index) => (
-                  <Fab
-                    key={index}
-                    size="large"
-                    href={href}
-                    sx={{
-                      color: 'primary.main',
-                      bgcolor: 'background.paper',
-                      border: '1px solid',
-                      borderColor: 'primary.main',
-                      transition: 'all 0.3s ease',
-                      '&:hover': {
-                        bgcolor: 'primary.main',
-                        color: 'background.paper',
-                      },
-                    }}
-                  >
-                    <Icon fontSize="large" />
-                  </Fab>
-                ))}
-              </Stack>
+            <Stack sx={{ flexDirection: 'row', flexWrap: 'wrap', gap: 2 }}>
+              {links.map(({ href, icon: Icon }, index) => (
+                <Fab
+                  key={index}
+                  size="large"
+                  href={href}
+                  sx={{
+                    color: 'primary.main',
+                    bgcolor: 'background.paper',
+                    border: '1px solid',
+                    borderColor: 'primary.main',
+                    transition: 'all 0.3s ease',
+                    '&:hover': {
+                      bgcolor: 'primary.main',
+                      color: 'background.paper',
+                    },
+                  }}
+                >
+                  <Icon fontSize="large" />
+                </Fab>
+              ))}
             </Stack>
           </Stack>
           {/* Copyright and large background name */}
